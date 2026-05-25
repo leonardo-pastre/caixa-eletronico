@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{506C8528-44D5-40BC-A08D-A06AAC558C42}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="CaixaEletronico.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="CaixaEletronicoTest.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="CaixaEletronico">
+        <MSBuild Projects="CaixaEletronico.dproj"/>
+    </Target>
+    <Target Name="CaixaEletronico:Clean">
+        <MSBuild Projects="CaixaEletronico.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CaixaEletronico:Make">
+        <MSBuild Projects="CaixaEletronico.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CaixaEletronicoTest">
+        <MSBuild Projects="CaixaEletronicoTest.dproj"/>
+    </Target>
+    <Target Name="CaixaEletronicoTest:Clean">
+        <MSBuild Projects="CaixaEletronicoTest.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CaixaEletronicoTest:Make">
+        <MSBuild Projects="CaixaEletronicoTest.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="CaixaEletronico;CaixaEletronicoTest"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="CaixaEletronico:Clean;CaixaEletronicoTest:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="CaixaEletronico:Make;CaixaEletronicoTest:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
